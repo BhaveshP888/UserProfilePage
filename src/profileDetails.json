@@ -2,6 +2,11 @@
   "name": "Alex Morgan",
   "role": "Software Engineer",
   "skills": ["React", "JavaScript", "TypeScript"],
+  "skillDetails": {
+    "React": { "descriptor": "UI & State", "level": "Primary" },
+    "JavaScript": { "descriptor": "Core Language", "level": "Core" },
+    "TypeScript": { "descriptor": "Type Safety", "level": "Advanced" }
+  },
   "skillNotes": {
     "React": "I build reusable interfaces and responsive web apps.",
     "JavaScript": "I build interactive, browser-based experiences.",

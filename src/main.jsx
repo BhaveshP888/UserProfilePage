@@ -1,32 +1,23 @@
 import React, { useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Classic } from '@theme-toggles/react';
+import { SiReact, SiJavascript, SiTypescript } from 'react-icons/si';
+import { FiCode } from 'react-icons/fi';
 import '@theme-toggles/react/styles/classic.css';
 import '@fontsource-variable/plus-jakarta-sans';
 import PROFILE from './profileDetails.json'; // Edit your profile and links here.
 import './styles.css';
 
 function SkillIcon({ skill }) {
-  if (skill.toLowerCase() === 'react') {
-    return (
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-        <ellipse cx="16" cy="16" rx="14" ry="5.5" />
-        <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(60 16 16)" />
-        <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(120 16 16)" />
-        <circle cx="16" cy="16" r="2.3" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-  const label = { javascript: 'JS', typescript: 'TS' }[skill.toLowerCase()];
-  return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      <rect x="3" y="3" width="26" height="26" rx="5" />
-      {label
-        ? <text x="16" y="21" textAnchor="middle" fill="currentColor" stroke="none" fontSize="14" fontWeight="700">{label}</text>
-        : <path d="m13 11-5 5 5 5m6-10 5 5-5 5" strokeWidth="1.8" />}
-    </svg>
-  );
+  const Icon = { react: SiReact, javascript: SiJavascript, typescript: SiTypescript }[skill.toLowerCase()] || FiCode;
+  return <Icon aria-hidden="true" focusable="false" />;
 }
+
+const skillBadgeStyles = {
+  react: 'text-[#087c98] dark:text-[#61dafb]',
+  javascript: 'text-[#806700] dark:text-[#f7df1e]',
+  typescript: 'text-[#2464a5] dark:text-[#78b5f5]',
+};
 
 function SocialIcon({ type }) {
   return type === 'github' ? (
@@ -41,64 +32,58 @@ function SocialIcon({ type }) {
 }
 
 function ProfileCard({ theme, onToggle }) {
-  const [activeSkill, setActiveSkill] = useState(null);
   const initials = PROFILE.name.trim().split(/\s+/).slice(0, 2)
     .map((part) => part[0].toUpperCase()).join('');
   const emailLink = `mailto:${PROFILE.email}?subject=Hello%20from%20your%20profile%20card&body=Hi%2C%20I%20saw%20your%20profile%20and%20wanted%20to%20connect.`;
 
   return (
     <>
-      <article className="profile-card" aria-labelledby="profile-name">
-        <div className="cover">
-          <Classic className="theme-toggle" toggled={theme === 'dark'}
+      <article className="w-full max-w-[440px] overflow-hidden rounded-3xl border border-card-border bg-card shadow-[var(--shadow)]" aria-labelledby="profile-name">
+        <div className="relative h-[110px] overflow-hidden bg-[image:var(--banner)] before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(125deg,transparent_35%,rgb(255_255_255/10%)_35%,rgb(255_255_255/10%)_52%,transparent_52%)] after:pointer-events-none after:absolute after:-top-[110px] after:right-[15%] after:size-[180px] after:rotate-[35deg] after:rounded-[42px] after:border after:border-white/25 after:shadow-[0_0_0_14px_rgb(255_255_255/3%),0_0_0_15px_rgb(255_255_255/10%)]">
+          <Classic className="absolute top-3 right-3 z-10 grid size-9 place-items-center rounded-full border border-white/30 bg-white/15 p-0 text-lg text-white backdrop-blur-[10px] transition-colors hover:bg-white/25 focus-visible:outline-white" toggled={theme === 'dark'}
             aria-label="Dark mode" title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             onClick={onToggle} />
         </div>
-        <div className="card-content">
-          <div className="avatar-row">
-            <div className="avatar" aria-hidden="true">{initials}</div>
-            <span className="availability"><span aria-hidden="true" />{PROFILE.availabilityStatus}</span>
+        <div className="px-6 pb-6 max-[400px]:px-[18px] max-[400px]:pb-[18px]">
+          <div className="relative -mt-[42px] flex items-end justify-between gap-3">
+            <div className="grid size-[90px] shrink-0 place-items-center rounded-[20px] border-[5px] border-card bg-[linear-gradient(145deg,#edf0ff,#cbd4f5)] text-[29px] font-extrabold tracking-[-0.06em] text-[#454b90] shadow-[inset_0_1px_0_rgb(255_255_255/55%)]" aria-hidden="true">{initials}</div>
+            <span className="mb-[5px] inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-status px-2.5 py-1 text-xs font-semibold text-status-text"><span className="size-[7px] shrink-0 rounded-full bg-status-dot" aria-hidden="true" />{PROFILE.availabilityStatus}</span>
           </div>
-          <header className="identity">
-            <h1 id="profile-name">{PROFILE.name}</h1>
-            <p className="role">{PROFILE.role}</p>
-            <p className="location">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <header className="mt-4">
+            <h1 id="profile-name" className="text-[clamp(27px,7vw,34px)] leading-[1.16] font-bold tracking-[-0.015em] wrap-anywhere [word-spacing:0.08em]">{PROFILE.name}</h1>
+            <p className="mt-1 text-base leading-6 font-semibold">{PROFILE.role}</p>
+            <p className="mt-[3px] flex items-center gap-1 text-[13px] leading-5 text-muted">
+              <svg className="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
               {PROFILE.location}
             </p>
           </header>
-          <p className="bio">{PROFILE.bio}</p>
-          <section className="skills" aria-labelledby="skills-heading">
-            <h2 id="skills-heading">Technical skills</h2>
-            <ul className="skill-grid">
+          <p className="mt-4 mb-5 text-sm leading-[1.65] text-muted">{PROFILE.bio}</p>
+          <section aria-labelledby="skills-heading">
+            <h2 id="skills-heading" className="mb-2.5 text-[11px] leading-4 font-bold tracking-[0.08em] text-muted uppercase">Technical skills</h2>
+            <ul className="flex flex-wrap gap-1.5">
               {PROFILE.skills.map((skill) => (
-                <li key={skill}>
-                  <button type="button" className={`skill-tile${activeSkill === skill ? ' active' : ''}`}
-                    aria-expanded={activeSkill === skill} aria-controls="skill-note"
-                    onClick={() => setActiveSkill((current) => current === skill ? null : skill)}>
-                    <SkillIcon skill={skill} /><span>{skill}</span>
-                  </button>
+                <li key={skill} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-tile px-2.5 py-1 text-xs font-semibold leading-4">
+                  <span className={`shrink-0 [&_svg]:size-3.5 ${skillBadgeStyles[skill.toLowerCase()] || 'text-muted'}`}>
+                    <SkillIcon skill={skill} />
+                  </span>
+                  {skill}
                 </li>
               ))}
             </ul>
-            <div id="skill-note" className={`skill-note${activeSkill ? ' open' : ''}`} aria-live="polite"
-              aria-hidden={!activeSkill}>
-              <div><p>{activeSkill ? PROFILE.skillNotes?.[activeSkill] || `I build projects with ${activeSkill}.` : ''}</p></div>
-            </div>
           </section>
-          <footer className="actions">
-            <a className="reach-button" href={emailLink}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <footer className="mt-5 flex gap-2 border-t border-line pt-4">
+            <a className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent text-sm font-bold text-on-accent shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[0.98] motion-reduce:transform-none" href={emailLink}>
+              <svg className="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="3" />
                 <path d="m4 7 8 6 8-6" />
               </svg>
               Reach Out
             </a>
             {['github', 'linkedin'].map((type) => (
-              <a className="social-button" key={type} href={PROFILE[type]} target="_blank"
+              <a className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-tile text-ink transition hover:-translate-y-0.5 hover:bg-tile-hover active:translate-y-0 motion-reduce:transform-none [&_svg]:size-5" key={type} href={PROFILE[type]} target="_blank"
                 rel="noreferrer" aria-label={type === 'github' ? 'GitHub (opens in new tab)' : 'LinkedIn (opens in new tab)'}>
                 <SocialIcon type={type} />
               </a>
@@ -128,7 +113,7 @@ function App() {
     }
   }, [theme]);
   return (
-    <main className="page">
+    <main className="grid min-h-dvh place-items-center bg-page bg-[image:radial-gradient(ellipse_420px_380px_at_center,var(--glow),transparent_100%)] px-4 py-8">
       <ProfileCard theme={theme} onToggle={() => setTheme((current) => current === 'light' ? 'dark' : 'light')} />
     </main>
   );
