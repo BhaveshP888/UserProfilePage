@@ -1,5 +1,16 @@
 {
   "name": "Alex Morgan",
   "role": "Software Engineer",
-  "skills": ["React", "JavaScript", "TypeScript"]
+  "skills": ["React", "JavaScript", "TypeScript"],
+  "skillNotes": {
+    "React": "I build reusable interfaces and responsive web apps.",
+    "JavaScript": "I build interactive, browser-based experiences.",
+    "TypeScript": "I build reliable apps with type-safe code."
+  },
+  "location": "Pune, India",
+  "availabilityStatus": "Open to Work",
+  "bio": "I build intuitive web experiences with React and TypeScript.",
+  "email": "you@example.com",
+  "github": "https://github.com/your-username",
+  "linkedin": "https://www.linkedin.com/in/your-username"
 }
